@@ -5,9 +5,9 @@ function Footer() {
     <footer className="footer">
       <img></img>
       <ul>
-        <li><Link to="/">Terms of Service</Link></li>
-        <li><Link to="/">Cookies</Link></li>
-        <li><Link to="/">Privacy Policy</Link></li>
+        <li><Link to="/tos">Terms of Service</Link></li>
+        <li><Link to="/cookies">Cookies</Link></li>
+        <li><Link to="/privacy">Privacy Policy</Link></li>
       </ul>
     </footer>
   );
