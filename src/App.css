@@ -5,7 +5,10 @@
   align-items: center;
   padding: 0.67rem 1.34rem;
   color: #000E5A;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(0, 14, 90, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 14, 90, 0.12);
+  position: relative;
+  z-index: 2; /* sits above the jumbotron so its shadow falls over it */
 }
 
 .navbar h1 {
@@ -161,32 +164,52 @@
 }
 
 /* JUMBOTRON */
-
 .jumbotron {
-  background-color: #FFFFFF;
-  width: 100vw;
+  background: linear-gradient(90deg, #EDEEF5 0%, #F6F7FC 50%, #EDEEF5 100%);
+  width: fit-content;
+  max-width: 90%;
   min-height: 45px;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 5px 15px;
+  padding: 0.5rem 2rem;
+  margin: 1rem auto;
   text-align: center;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(0, 14, 90, 0.08);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0, 14, 90, 0.1);
   box-sizing: border-box;
   position: relative;
-  left: 50%;
-  transform: translateX(-50%);
   z-index: 1;
 }
 
 .jumbotron-link {
   color: #000E5A;
   font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   text-decoration: none;
+  position: relative;
   transition: color 0.3s ease;
+}
+
+/* Same underline animation as the navbar links */
+.jumbotron-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 1.5px;
+  background-color: #001DC4;
+  transition: width 0.3s ease;
 }
 
 .jumbotron-link:hover {
   color: #001DC4;
-  text-decoration: underline;
 }
+
+.jumbotron-link:hover::after {
+  width: 100%;
+}
+
