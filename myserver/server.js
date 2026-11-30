@@ -40,6 +40,10 @@ const responses = [
     keywords: ["breakfast"],
     reply: "Oh, nothing terribly grand, I’m afraid. I tends to prefer something quite simple in the morning like a bowl of cornflakes. ",
   },
+  {
+    keywords: ["ask you", "what can i ask"],
+    reply: "You can ask me when I was born, died, how long my reign was, my favourite breakfast etc.", /* change later */
+  },
 ];
 
 const fallback = "Sorry, I don't know about that yet. Try asking when she was born, crowned, or how long she reigned.";
