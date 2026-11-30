@@ -3,7 +3,7 @@
   display: flex;
   gap: 1.5rem;
   padding: 0.75rem 1.5rem;
-  margin: 1rem 0 0 1rem;
+  margin: 1rem 1rem 0 1rem;
   background-color: #FFFFFF;
   align-items: center;
   color: #000E5A;
@@ -165,11 +165,11 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: -1rem 0 0 1rem;
+  margin: -1rem 1rem 0 1rem;
   padding: 5px 15px;
   text-align: center;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-  box-sizing: border-box;
+  border-radius: 0px;
+  box-shadow: 0 8px 8px rgba(0, 0, 0, 0.15);
   z-index: 1;
 }
 
