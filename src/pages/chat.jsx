@@ -1,5 +1,5 @@
 import ChatBox from "../components/chatbox.jsx";
-import "./chatbot.css";
+import "./chat.css";
 
 function Chat() {
   return (
