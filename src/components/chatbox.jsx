@@ -58,8 +58,7 @@ export default function ChatBox() {
         <div className="pb-sign">TELEPHONE</div>
 
         {/* Glazed door = the message window */}
-        <div className="pb-glass">
-          <div className="pb-panes" aria-hidden="true" />
+        <div className="pb-background">
           <div className="pb-log" ref={logRef} role="log" aria-live="polite" aria-label="Conversation">
             {messages.map((m, i) => (
               <p key={i} className={`pb-msg pb-msg--${m.role}`}>
