@@ -92,34 +92,14 @@
   width: 100%;
 }
 
-
-/* JUMBOTRON */
-
-.jumbotron {
-  background-color: #FFFFFF;
-  width: 100vw;
-  min-height: 45px;
+.image-text {
   display: flex;
-  justify-content: center;
   align-items: center;
-  padding: 5px 15px;
-  text-align: center;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-  box-sizing: border-box;
-  position: relative;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1;
+  height: 100%;
 }
 
-.jumbotron-link {
-  color: #000E5A;
-  font-size: 1rem;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.jumbotron-link:hover {
-  color: #001DC4;
-  text-decoration: underline;
+.image-text img {
+  width: 50px;
+  height: 50px;
+  margin-right: 10px;
 }
