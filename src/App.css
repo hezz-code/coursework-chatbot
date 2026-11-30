@@ -108,7 +108,24 @@
   display: flex;
   align-items: center;
   height: 100%;
+}
+
+.image-text-reverse-background {
+  display: flex;
+  align-items: center;
+  background-color: #EDEEF5;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  justify-content: center;
+}
+
+.image-text-reverse-background {
+  padding: 60px 0;
   margin-bottom: 100px;
+}
+
+.image-text-reverse-background .image-text-reverse {
+  margin-bottom: 0;
 }
 
 .image-text-reverse img {
@@ -124,17 +141,6 @@
 .image-text-reverse h2, p {
   justify-content: center;
   text-align: center;
-}
-
-.image-text,
-.image-text-reverse {
-  justify-content: center;
-  gap: 100px;
-}
-
-.image-text img,
-.image-text-reverse img {
-  margin: 0;  /* gap now handles the spacing */
 }
 
 .image-text,
