@@ -14,7 +14,7 @@ function About() {
             <h2>A Record-Breaking Reign</h2>
             <p>Her reign lasted 70 years, the longest of any British monarch. She celebrated her Platinum Jubilee in 2022 and passed away at Balmoral Castle on 8 September 2022, aged 96.</p>
           </div>
-          <img src="src/assets/palace.png" alt="Buckingham Palace" />
+          <img src="src/assets/palace2.png" alt="Buckingham Palace" />
         </div>
       </div>
       <div className = "image-text">
