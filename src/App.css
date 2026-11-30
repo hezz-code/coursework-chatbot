@@ -7,10 +7,11 @@
   background-color: #FFFFFF;
   align-items: center;
   color: #000E5A;
-  border-radius: 16px;
-  box-shadow: 0 -4px 8px 8px rgba(0, 0, 0, 0.15);
+  border-radius: 16px 16px 0 0; /* round the top only */
+  box-shadow: 0 6px 16px -4px rgba(0, 14, 90, 0.18);
+  position: relative;
+  z-index: 1;
 }
-
 .navbar h1 {
   font-size: 1.2rem;
   margin: 0.9rem 0;
@@ -158,19 +159,20 @@
 }
 
 /* JUMBOTRON */
-
 .jumbotron {
   background-color: #FFFFFF;
   min-height: 45px;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: -1rem 1rem 0 1rem;
+  margin: -0.5rem 1rem 0; /* top, left/right, bottom */
   padding: 5px 15px;
   text-align: center;
-  border-radius: 0px;
-  box-shadow: 0 8px 8px rgba(0, 0, 0, 0.15);
-  z-index: 1;
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 6px 16px -4px rgba(0, 14, 90, 0.18);
+  clip-path: inset(0 -30px -30px -30px); /* top, right, bottom, left */
+  position: relative;
+  z-index: 2;
 }
 
 .jumbotron-link {
