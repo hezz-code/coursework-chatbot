@@ -1,13 +1,17 @@
 /* NAV BAR */
 .navbar {
   display: flex;
+  gap: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  margin: 1rem 1rem 0 1rem;
   background-color: #FFFFFF;
   align-items: center;
-  padding: 0.67rem 1.34rem;
   color: #000E5A;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px 16px 0 0; /* round the top only */
+  box-shadow: 0 6px 16px -4px rgba(0, 14, 90, 0.18);
+  position: relative;
+  z-index: 1;
 }
-
 .navbar h1 {
   font-size: 1.2rem;
   margin: 0.9rem 0;
@@ -102,18 +106,38 @@
 .image-text img {
   width: 700px;
   height: 400px;
+  border-radius: 10px;
 }
 
 .image-text-reverse {
   display: flex;
   align-items: center;
   height: 100%;
+}
+
+.image-text-reverse-background {
+  display: flex;
+  align-items: center;
+  background-color: #EDEEF5;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.image-text-reverse-background {
+  padding: 60px 0;
   margin-bottom: 100px;
+}
+
+.image-text-reverse-background .image-text-reverse {
+  margin-bottom: 0;
 }
 
 .image-text-reverse img {
   width: 700px;
   height: 400px;
+  border-radius: 10px;
 }
 
 .image-text h2, p {
@@ -137,17 +161,6 @@
   margin: 0;  /* gap now handles the spacing */
 }
 
-.image-text,
-.image-text-reverse {
-  justify-content: center;
-  gap: 100px;
-}
-
-.image-text img,
-.image-text-reverse img {
-  margin: 0;  /* gap now handles the spacing */
-}
-
 /* same text width in both rows, so they mirror each other */
 .image-text > div,
 .image-text-reverse > div {
@@ -155,22 +168,20 @@
 }
 
 /* JUMBOTRON */
-
 .jumbotron {
   background-color: #FFFFFF;
-  width: 100vw;
   min-height: 45px;
   display: flex;
   justify-content: center;
   align-items: center;
+  margin: -0.5rem 1rem 0; /* top, left/right, bottom */
   padding: 5px 15px;
   text-align: center;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-  box-sizing: border-box;
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 6px 16px -4px rgba(0, 14, 90, 0.18);
+  clip-path: inset(0 -30px -30px -30px); /* top, right, bottom, left */
   position: relative;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1;
+  z-index: 2;
 }
 
 .jumbotron-link {
