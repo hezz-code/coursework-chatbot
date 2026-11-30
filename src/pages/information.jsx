@@ -3,7 +3,7 @@ function About() {
     <>
       <h2>About the Queen</h2>
       <div className = "image-text">
-        <img src="src/images/queen.png" alt="Queen Elizabeth II" />
+        <img src="src/assets/queen.png" alt="Queen Elizabeth II" />
         <div>
           <h2>Heading</h2>
           <p>Text</p>
@@ -14,10 +14,10 @@ function About() {
           <h2>Heading</h2>
           <p>Text</p>
         </div>
-        <img src="src/images/palace.png" alt="Buckingham Palace" />
+        <img src="src/assets/palace.png" alt="Buckingham Palace" />
       </div>
       <div className = "image-text">
-        <img src="src/images/bot.png" alt="Chatbot picture" />
+        <img src="src/assets/bot.png" alt="Chatbot picture" />
         <div>
           <h2>Heading</h2>
           <p>Text</p>
@@ -28,7 +28,7 @@ function About() {
           <h2>Heading</h2>
           <p>Text</p>
         </div>
-        <img src="src/images/botphone.png" alt="Chatbot phone" />
+        <img src="src/assets/botphone.png" alt="Chatbot phone" />
       </div>
     </>
   )
