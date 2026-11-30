@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import "./chatbox.css";
 
 const API_URL = "http://localhost:3001/api/message";
 
@@ -8,6 +9,13 @@ export default function ChatBox() {
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const logRef = useRef(null);
+
+  // Keep the newest message in view
+  useEffect(() => {
+    const el = logRef.current;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+  }, [messages, loading]);
 
   async function sendMessage(e) {
     e.preventDefault();
@@ -38,27 +46,46 @@ export default function ChatBox() {
   }
 
   return (
-    <div className="chatbox">
-      <div className="chatbox-messages" aria-live="polite">
-        {messages.map((m, i) => (
-          <div key={i} className={`bubble ${m.role}`}>
-            {m.content}
+    <section className="pb" aria-label="Chat">
+      {/* Roof: shallow dome with a gold crown */}
+      <svg className="pb-roof" viewBox="0 0 340 56" aria-hidden="true" preserveAspectRatio="none">
+        <path d="M0 56 L0 40 Q0 24 24 20 Q170 -6 316 20 Q340 24 340 40 L340 56 Z" fill="var(--pb-red)" />
+        <path d="M0 56 L0 40 Q0 24 24 20 Q170 -6 316 20 Q340 24 340 40" fill="none" stroke="var(--pb-red-dark)" strokeWidth="2" />
+        <path d="M152 30 L150 16 L160 23 L170 12 L180 23 L190 16 L188 30 Z" fill="var(--pb-brass)" />
+      </svg>
+
+      <div className="pb-body">
+        <div className="pb-sign">TELEPHONE</div>
+
+        {/* Glazed door = the message window */}
+        <div className="pb-glass">
+          <div className="pb-panes" aria-hidden="true" />
+          <div className="pb-log" ref={logRef} role="log" aria-live="polite" aria-label="Conversation">
+            {messages.map((m, i) => (
+              <p key={i} className={`pb-msg pb-msg--${m.role}`}>
+                {m.content}
+              </p>
+            ))}
+            {loading && <p className="pb-msg pb-msg--assistant pb-wait">Putting you through…</p>}
           </div>
-        ))}
-        {loading && <div className="bubble assistant">Typing…</div>}
+        </div>
+
+        {/* Steel coin-slot plate = the input */}
+        <form className="pb-slot" onSubmit={sendMessage}>
+          <label className="pb-sr" htmlFor="pb-input">Your message</label>
+          <input
+            id="pb-input"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Type your message"
+            autoComplete="off"
+            maxLength={500}
+          />
+          <button type="submit" disabled={loading || !input.trim()}>Send</button>
+        </form>
       </div>
 
-      <form className="chatbox-input" onSubmit={sendMessage}>
-        <input
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Type a message"
-          aria-label="Message"
-        />
-        <button type="submit" disabled={loading || !input.trim()}>
-          Send
-        </button>
-      </form>
-    </div>
+      <div className="pb-plinth" aria-hidden="true" />
+    </section>
   );
 }
