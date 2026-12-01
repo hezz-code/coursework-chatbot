@@ -5,7 +5,7 @@ function Navbar() {
 
   let variant = "";
   if (pathname === "/" || pathname.startsWith("/chat")) variant = "navbar--rounded";
-  if (pathname.startsWith("/information")) variant = "navbar--square";
+  if (pathname.startsWith("/information")) variant = "navbar--top-rounded";
 
   return (
     <nav className={`navbar ${variant}`}>

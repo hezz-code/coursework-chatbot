@@ -69,6 +69,14 @@
   border-radius: 0;
 }
 
+.navbar--rounded {
+  border-radius: 16px;
+}
+
+.navbar--top-rounded {
+  border-radius: 16px 16px 0 0;
+}
+
 /* FOOTER */
 .footer {
   display: flex;
