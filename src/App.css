@@ -368,3 +368,17 @@ h3 {
   color: #4a5385;
   margin: 1rem 0rem;
 }
+
+/* Timeline section on the home page */
+.timeline-section {
+  background-color: #EDEEF5;
+  padding: 3rem 2rem;
+  margin-top: 2rem;
+  text-align: center;
+  border-radius: 16px;
+}
+
+.timeline-section h2 {
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
+}
