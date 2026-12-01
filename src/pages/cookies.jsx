@@ -1,5 +1,9 @@
 function Cookies() {
-  return <h2>Welcome to the cookies page</h2>;
+  return (
+    <div className="terms-page">
+      <h1>Cookies</h1>
+    </div>
+  );
 }
 
 export default Cookies;

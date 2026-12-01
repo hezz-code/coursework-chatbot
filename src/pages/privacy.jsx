@@ -1,5 +1,10 @@
+
 function Privacy() {
-  return <h2>Welcome to the privacy page</h2>;
+  return (
+    <div className="terms-page">
+      <h1>Privacy Policy</h1>
+    </div>
+  );
 }
 
 export default Privacy;
