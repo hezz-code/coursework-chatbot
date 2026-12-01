@@ -140,6 +140,47 @@
   border-radius: 10px;
 }
 
+.image-text-reverse button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  background-color: #f7f7f7;
+  color: #000E5A;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.image-text-reverse > div {
+  text-align: center;
+}
+
+/* Button Hover Animation */
+.image-text-reverse button {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.image-text-reverse button::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  bottom: 5px;
+  width: 0;
+  height: 1.5px;
+  background-color: #001DC4;
+  transition: width 0.3s ease;
+}
+
+.image-text-reverse button:hover {
+  color: #001DC4;
+}
+
+.image-text-reverse button:hover::after {
+  width: calc(100% - 40px);
+}
+
 .image-text h2, p {
   justify-content: center;
   text-align: center;
