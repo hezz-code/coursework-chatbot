@@ -47,7 +47,7 @@ export default function ChatBox() {
 
   return (
     <section className="pb" aria-label="Chat">
-      {/* Roof: shallow dome with a gold crown */}
+      {/* Telephone box top */}
       <svg className="pb-roof" viewBox="0 0 340 56" aria-hidden="true" preserveAspectRatio="none">
         <path d="M0 56 L0 40 Q0 24 24 20 Q170 -6 316 20 Q340 24 340 40 L340 56 Z" fill="var(--pb-red)" />
         <path d="M0 56 L0 40 Q0 24 24 20 Q170 -6 316 20 Q340 24 340 40" fill="none" stroke="var(--pb-red-dark)" strokeWidth="2" />
@@ -57,7 +57,7 @@ export default function ChatBox() {
       <div className="pb-body">
         <div className="pb-sign">TELEPHONE</div>
 
-        {/* Glazed door = the message window */}
+        {/* Message window */}
         <div className="pb-background">
           <div className="pb-log" ref={logRef} role="log" aria-live="polite" aria-label="Conversation">
             {messages.map((m, i) => (
@@ -69,7 +69,7 @@ export default function ChatBox() {
           </div>
         </div>
 
-        {/* Steel coin-slot plate = the input */}
+        {/* Input slot */}
         <form className="pb-slot" onSubmit={sendMessage}>
           <label className="pb-sr" htmlFor="pb-input">Your message</label>
           <input
