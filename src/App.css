@@ -51,6 +51,32 @@
   width: 100%;
 }
 
+/* Chat page: round all four corners */
+.navbar--chat {
+  border-radius: 16px;
+}
+
+/* Information page: no rounding at all */
+.navbar--square {
+  border-radius: 0;
+}
+
+.navbar--rounded {
+  border-radius: 16px;
+}
+
+.navbar--square {
+  border-radius: 0;
+}
+
+.navbar--rounded {
+  border-radius: 16px;
+}
+
+.navbar--top-rounded {
+  border-radius: 16px 16px 0 0;
+}
+
 /* FOOTER */
 .footer {
   display: flex;
