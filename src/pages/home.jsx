@@ -23,7 +23,7 @@ function Home() {
       <section className="timeline-section">
         <h2>The Life of Queen Elizabeth II</h2>
         <p className="subtitle">
-          Key moments from 1926 to 2022. Select a year to find out more.
+          Key moments from 1926 to 2022. Hover over a year to find out more.
         </p>
         <Timeline />
       </section>
