@@ -451,3 +451,27 @@ h3 {
     font-size: 32px;
   }
 }
+
+
+/* TERMS OF SERVICE */
+
+.terms-page {
+  min-height: 100vh;
+  background-color: #FFFFFF;
+  padding: 50px 20px;
+  box-sizing: border-box;
+}
+
+.terms-page h1 {
+  text-align: center;
+  color: #000E5A;
+  font-size: 42px;
+  font-weight: bold;
+  margin: 5px 0 65px;
+}
+
+@media (max-width: 600px) {
+  .terms-page h1 {
+    font-size: 32px;
+  }
+}
