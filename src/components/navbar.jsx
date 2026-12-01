@@ -1,8 +1,14 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 function Navbar() {
+  const { pathname } = useLocation();
+
+  let variant = "";
+  if (pathname === "/" || pathname.startsWith("/chat")) variant = "navbar--rounded";
+  if (pathname.startsWith("/information")) variant = "navbar--square";
+
   return (
-    <nav className="navbar">
+    <nav className={`navbar ${variant}`}>
       <h1>Queen Elizabeth II Chatbot</h1>
       <ul>
         <li><Link to="/">Home</Link></li>
