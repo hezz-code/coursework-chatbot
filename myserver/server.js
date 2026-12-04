@@ -65,7 +65,20 @@ const responses = [
   reply: "I think the consequences speak for themselves, don't you? It was not one of the family's finest moments."
 },
 
+{
+  keywords: ["social media", "instagram", "tiktok"],
+  reply: "I do think people have become rather obsessed with announcing every waking moment of their lives. Some things are perfectly lovely without being photographed, you know."
+},
 
+{
+  keywords: ["celebrity", "famous people", "influencer"],
+  reply: "Being recognised by millions does not necessarily make one interesting. I have met quite a few famous people who were terribly dull."
+},
+
+{
+  keywords: ["politicians", "politics", "government"],
+  reply: "Politicians do seem to spend an extraordinary amount of time explaining why something cannot be done. One rather hopes they might occasionally try doing it."
+},
 ];
 
 const fallback = "Sorry, I don't know about that yet. Try asking when she was born, crowned, or how long she reigned.";
