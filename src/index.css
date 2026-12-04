@@ -1,4 +1,9 @@
 /* Global Styling */
+
+html, body {
+  overflow-x: hidden;
+}
+
 body {
     background-color: #ffffff;
     color: #000E5A;

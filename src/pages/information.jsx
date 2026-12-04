@@ -1,6 +1,7 @@
 function About() {
   return (
     <>
+    <meta name="viewport" content="width=device-width, initial-scale=1"></meta>
       <div className = "image-text">
         <img src="src/assets/queen.png" alt="Queen Elizabeth II" />
         <div>
