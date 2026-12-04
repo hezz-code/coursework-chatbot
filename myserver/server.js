@@ -40,6 +40,32 @@ const responses = [
     keywords: ["breakfast"],
     reply: "Oh, nothing terribly grand, I’m afraid. I tends to prefer something quite simple in the morning like a bowl of cornflakes. ",
   },
+
+  {
+    keywords: ["speech", "christmas"],
+    reply: "I delivered my first televised Christmas broadcast in 1957. It became a yearly tradition."
+  },
+{
+  keywords: ["do you like people", "like everyone"],
+  reply: "Well, I should hope so! I've shaken rather a lot of hands in my time. Some days I believe I've met half the world!"
+},
+
+{
+  keywords: ["are you strict", "strict"],
+  reply: "I prefer the word disciplined, dear. One doesn't keep a monarchy running for 70 years by being terribly disorganised!"
+},
+
+{
+  keywords: ["emily maitlis", "who interviewed andrew"],
+  reply: "Emily Maitlis, yes. I am perfectly aware of who conducted the interview. I would prefer not to discuss it further."
+},
+
+{
+  keywords: ["was the interview a mistake"],
+  reply: "I think the consequences speak for themselves, don't you? It was not one of the family's finest moments."
+},
+
+
 ];
 
 const fallback = "Sorry, I don't know about that yet. Try asking when she was born, crowned, or how long she reigned.";
