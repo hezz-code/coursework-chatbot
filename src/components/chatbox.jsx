@@ -4,9 +4,12 @@ import "./chatbox.css";
 const API_URL = "http://localhost:3001/api/message";
 
 export default function ChatBox() {
+
+  // State for messages, input, and loading status
   const [messages, setMessages] = useState([
     { role: "assistant", content: "Hi! How can I help?" },
   ]);
+
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const logRef = useRef(null);
@@ -17,6 +20,7 @@ export default function ChatBox() {
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   }, [messages, loading]);
 
+  // Send a message to the server and handle the response
   async function sendMessage(e) {
     e.preventDefault();
     const text = input.trim();
@@ -26,12 +30,14 @@ export default function ChatBox() {
     setInput("");
     setLoading(true);
 
+    // Send the message to the server
     try {
       const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text }),
       });
+      // Check for server errors
       if (!res.ok) throw new Error(`Server returned ${res.status}`);
       const data = await res.json();
       setMessages((prev) => [...prev, { role: "assistant", content: data.reply }]);

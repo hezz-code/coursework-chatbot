@@ -2,7 +2,8 @@ import { Link, useLocation } from "react-router-dom";
 
 function Navbar() {
   const { pathname } = useLocation();
-
+  
+  // Determine the variant of the navbar based on the current route
   let variant = "";
   if (pathname === "/" || pathname.startsWith("/chat")) variant = "navbar--rounded";
   if (pathname.startsWith("/information")) variant = "navbar--top-rounded";
