@@ -28,7 +28,7 @@ function About() {
         <div className = "image-text-reverse">
           <div>
             <h2>How to Use It</h2>
-            <p>Head to the Chat page, type your question into the box and press send. Try something like “When was the coronation?” or “What was the Platinum Jubilee?” Please note the bot is an AI, so it can make mistakes.</p>
+            <p>Head to the Chat page, type your question into the box and press send. Try something like “When was the coronation?” or “What was the Platinum Jubilee?” </p>
           </div>
           <img src="src/assets/botphone.png" alt="Chatbot phone" />
         </div>
@@ -36,5 +36,8 @@ function About() {
     </>
   )
 }
+
+
+
 
 export default About;
