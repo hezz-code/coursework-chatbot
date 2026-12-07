@@ -3,7 +3,7 @@ html, body {
   overflow-x: hidden;
 }
 
-/* NAV BAR */
+/* Navbar */
 
 .navbar {
   display: flex;
@@ -91,7 +91,7 @@ h3 {
   margin: 1.5rem 0 0.5rem;
 }
 
-/* FOOTER */
+/* Footer */
 
 .footer {
   display: flex;
@@ -141,7 +141,7 @@ h3 {
   width: 100%;
 }
 
-/* IMAGE + TEXT ROWS (information page) */
+/* Image and text rows (information page) */
 
 .image-text {
   display: flex;
@@ -233,7 +233,7 @@ h3 {
   text-align: center;
 }
 
-/* JUMBOTRON */
+/* Jumbotron */
 
 .jumbotron {
   background-color: #FFFFFF;
@@ -263,7 +263,7 @@ h3 {
   text-decoration: underline;
 }
 
-/* TIMELINE */
+/* Timeline */
 
 .timeline {
   display: flex;
@@ -273,7 +273,7 @@ h3 {
   color: #000E5A;
 }
 
-/* The horizontal line */
+/* The horizontal timeline */
 
 .timeline::before {
   content: "";
@@ -334,7 +334,8 @@ h3 {
   transform: scale(1.3);
 }
 
-/* homescreen subtitle */
+/* Homescreen subtitle */
+
 .subtitle {
   font-size: 1.15rem;
   color: #4a5385;
@@ -356,7 +357,7 @@ h3 {
   margin: 0 0 0.5rem;
 }
 
-/* TIMELINE: switch to vertical on smaller screens */
+/* Timeline: switch to vertical on smaller screens */
 
 @media (max-width: 900px) {
   .timeline {
@@ -367,6 +368,7 @@ h3 {
   }
 
   /* The line becomes vertical, running through the dots */
+
   .timeline::before {
     left: calc(1.5rem + 7px); /* lines up with the middle of the dots */
     right: auto;
@@ -377,6 +379,7 @@ h3 {
   }
 
   /* Each event becomes a row: dot on the left, text on the right */
+
   .timeline-item {
     flex-direction: row;
     flex-wrap: wrap;
@@ -389,7 +392,7 @@ h3 {
     flex-shrink: 0;
   }
 
-  /* Phones can't hover, so the boxes are always shown under each event */
+  /* Boxes are always shown under each event */
 
   .timeline-box {
     position: static;
@@ -413,7 +416,7 @@ h3 {
   }
 }
 
-/* TERMS OF SERVICE */
+/* Terms of Service */
 
 .terms-page {
   min-height: 100vh;
@@ -430,7 +433,7 @@ h3 {
   margin: 5px 0 65px;
 }
 
-/* COOKIES PAGE */
+/* Cookies Page */
 
 .cookies-page {
   min-height: 100vh;
@@ -447,7 +450,7 @@ h3 {
   margin: 5px 0 65px;
 }
 
-/* PRIVACY PAGE */
+/* Privacy Page */
 
 .privacy-page {
   min-height: 100vh;
@@ -476,8 +479,9 @@ h3 {
   }
 }
 
+/* Stack image and text on top of each other */
+
 @media (max-width: 800px) {
-  /* Stack image and text on top of each other */
   .image-text,
   .image-text-reverse {
     flex-direction: column;
@@ -487,6 +491,7 @@ h3 {
   }
 
   /* Always show the image first, so every section looks the same */
+
   .image-text img,
   .image-text-reverse img {
     order: -1;
