@@ -45,7 +45,7 @@ const responses = [
   },
     {
     keywords: ["breakfast"],
-    reply: "Oh, nothing terribly grand, I’m afraid. I tends to prefer something quite simple in the morning like a bowl of cornflakes. ",
+    reply: "Oh, nothing terribly grand, I'm afraid. I tends to prefer something quite simple in the morning like a bowl of cornflakes. ",
     followups: [],
   },
   {
@@ -55,37 +55,44 @@ const responses = [
   },
 ];
 
-const fallback = "Sorry, I don't know about that yet. Try asking when she was born, crowned, or how long she reigned.";
-
-function getReply(text) {
-  const lower = text.toLowerCase();
-  const matchedResponse = findResponse(lower);
-
-  const suggestions = matchedResponse.followups
-    .filter((s) => !asked.has(s.toLowerCase()))
-    .slice(0, 3);
-    
-  for (const item of responses) {
-    if (item.keywords.some((word) => lower.includes(word))) {
-      return { reply: matchedResponse.reply, suggestions};
-    }
-  }
-  return { reply: fallback, suggestions: [] };
-}
+const fallback = {
+  reply: "Sorry, I don't know about that yet. Try asking when she was born, crowned, or how long she reigned.",
+  followups: ["When were you born?", "When were you crowned?"],
+};
 
 function findResponse(message) {
-  const text = message.toLowerCase();
+  // Find the first response that has a keyword matching the message, or return the fallback if none match
   return (
-    Object.values(responses).find(
-      (response) => response.keywords && response.keywords.some((keyword) => text.includes(keyword))
-    ) || responses.fallback
+    responses.find((response) =>
+      response.keywords.some((keyword) => message.includes(keyword))
+    ) ?? fallback
   );
 }
 
+function getReply(text, history = []) {
+  // Find the response that matches the input text
+  // Return the reply and up to 2 follow-up suggestions that haven't been asked yet
+
+  // Find the response that matches the input text
+  const matchedResponse = findResponse(text.toLowerCase());
+  console.log("Matched response:", matchedResponse);
+  
+  // Keep track of what has already been asked to avoid repeating suggestions
+  const asked = new Set(history.map((message) => message.toLowerCase()));
+  asked.add(text.toLowerCase());
+
+  // Filter the follow-up suggestions to only include those that haven't been asked yet, and limit to 2 suggestions
+  const suggestions = matchedResponse.followups
+    .filter((suggestion) => !asked.has(suggestion.toLowerCase()))
+    .slice(0, 2);
+  
+  return { reply: matchedResponse.reply, suggestions};
+}
+
 app.post("/api/message", (req, res) => {
-  const { text } = req.body;
+  const { text, history = [] } = req.body;
   console.log("Received:", text);
-  res.json( getReply(text) );
+  res.json( getReply(text, history) );
 });
 
 app.listen(3001, () => {

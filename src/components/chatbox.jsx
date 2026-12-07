@@ -26,6 +26,9 @@ export default function ChatBox() {
     e.preventDefault();
     const text = input.trim();
     if (!text || loading) return;
+    const history = messages
+      .filter((message) => message.role === "user")
+      .map((message) => message.content);
 
     // Add the user's message to the chat
     setMessages((prev) => [...prev, { role: "user", content: text }]);
@@ -39,11 +42,12 @@ export default function ChatBox() {
       const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ text, history }),
       });
       // Check for server errors
       if (!res.ok) throw new Error(`Server returned ${res.status}`);
       const data = await res.json();
+      console.log(data);
       // Add the server's reply to the messages
       setMessages((prev) => [...prev, { role: "assistant", content: data.reply }]);
       // Update the suggestions
