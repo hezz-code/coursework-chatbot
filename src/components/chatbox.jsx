@@ -82,12 +82,13 @@ export default function ChatBox() {
                 {m.content}
               </p>
             ))}
-            <div className="pb-suggestions">
-              {suggestions.map((s) => (
+            {!loading && suggestions.length > 0 && (
+              <div className="pb-suggestions">
+                {suggestions.map((s) => (
                   <button key={s} onClick={() => setInput(s)}>{s}</button>
-              ))}
-            </div>
-            {loading && <p className="pb-msg pb-msg--assistant pb-wait">Putting you through…</p>}
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
