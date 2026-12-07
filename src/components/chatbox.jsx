@@ -9,7 +9,8 @@ export default function ChatBox() {
   const [messages, setMessages] = useState([
     { role: "assistant", content: "Hi! How can I help?" },
   ]);
-
+  const [suggestions, setSuggestions] = useState([]);
+  
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const logRef = useRef(null);
@@ -26,7 +27,10 @@ export default function ChatBox() {
     const text = input.trim();
     if (!text || loading) return;
 
+    // Add the user's message to the chat
     setMessages((prev) => [...prev, { role: "user", content: text }]);
+    // Clear suggestions and input, set loading state
+    setSuggestions([]);
     setInput("");
     setLoading(true);
 
@@ -40,7 +44,10 @@ export default function ChatBox() {
       // Check for server errors
       if (!res.ok) throw new Error(`Server returned ${res.status}`);
       const data = await res.json();
+      // Add the server's reply to the messages
       setMessages((prev) => [...prev, { role: "assistant", content: data.reply }]);
+      // Update the suggestions
+      setSuggestions(data.suggestions);
     } catch (err) {
       setMessages((prev) => [
         ...prev,
@@ -71,6 +78,11 @@ export default function ChatBox() {
                 {m.content}
               </p>
             ))}
+            <div className="pb-suggestions">
+              {suggestions.map((s) => (
+                  <button key={s} onClick={() => setInput(s)}>{s}</button>
+              ))}
+            </div>
             {loading && <p className="pb-msg pb-msg--assistant pb-wait">Putting you through…</p>}
           </div>
         </div>
