@@ -9,7 +9,8 @@ export default function ChatBox() {
   const [messages, setMessages] = useState([
     { role: "assistant", content: "Hi! How can I help?" },
   ]);
-
+  const [suggestions, setSuggestions] = useState([]);
+  
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const logRef = useRef(null);
@@ -21,12 +22,18 @@ export default function ChatBox() {
   }, [messages, loading]);
 
   // Send a message to the server and handle the response
-  async function sendMessage(e) {
-    e.preventDefault();
-    const text = input.trim();
+  async function sendMessage(text, e) {
+    e?.preventDefault();
+    text = text.trim();
     if (!text || loading) return;
+    const history = messages
+      .filter((message) => message.role === "user")
+      .map((message) => message.content);
 
+    // Add the user's message to the chat
     setMessages((prev) => [...prev, { role: "user", content: text }]);
+    // Clear suggestions and input, set loading state
+    setSuggestions([]);
     setInput("");
     setLoading(true);
 
@@ -35,12 +42,16 @@ export default function ChatBox() {
       const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ text, history }),
       });
       // Check for server errors
       if (!res.ok) throw new Error(`Server returned ${res.status}`);
       const data = await res.json();
+      console.log(data);
+      // Add the server's reply to the messages
       setMessages((prev) => [...prev, { role: "assistant", content: data.reply }]);
+      // Update the suggestions
+      setSuggestions(data.suggestions);
     } catch (err) {
       setMessages((prev) => [
         ...prev,
@@ -71,12 +82,18 @@ export default function ChatBox() {
                 {m.content}
               </p>
             ))}
-            {loading && <p className="pb-msg pb-msg--assistant pb-wait">Putting you through…</p>}
+            {!loading && suggestions.length > 0 && (
+              <div className="pb-suggestions">
+                {suggestions.map((s) => (
+                  <button key={s} onClick={() => sendMessage(s, null)}>{s}</button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
         {/* Input slot */}
-        <form className="pb-slot" onSubmit={sendMessage}>
+        <form className="pb-slot" onSubmit={(e) => sendMessage(input, e)}>
           <label className="pb-sr" htmlFor="pb-input">Your message</label>
           <input
             id="pb-input"
