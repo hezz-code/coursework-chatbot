@@ -60,11 +60,17 @@ const fallback = {
   followups: ["When were you born?", "When were you crowned?"],
 };
 
+function escapeRegex(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function findResponse(message) {
   // Find the first response that has a keyword matching the message, or return the fallback if none match
   return (
     responses.find((response) =>
-      response.keywords.some((keyword) => message.includes(keyword))
+      response.keywords.some((keyword) => 
+        new RegExp(`\\b${escapeRegex(keyword)}\\b`, "i").test(message)
+      )
     ) ?? fallback
   );
 }
