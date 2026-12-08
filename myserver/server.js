@@ -28,7 +28,7 @@ const responses = [
     followups: [],
   },
   {
-    keywords: ["died", "death", "passed", "die", "pass"],
+    keywords: ["died", "death", "passed", "die", "pass away"],
     reply: "Unfortunately, I died on 8 September 2022 at Balmoral Castle, aged 96.",
     followups: [],
   },
@@ -49,7 +49,7 @@ const responses = [
   },
     {
     keywords: ["breakfast"],
-    reply: "Oh, nothing terribly grand, I'm afraid. I tends to prefer something quite simple in the morning like a bowl of cornflakes. ",
+    reply: "Oh, nothing terribly grand, I'm afraid. I tend to prefer something quite simple in the morning like a bowl of cornflakes. ",
     followups: [],
   },
   {
@@ -113,6 +113,7 @@ app.post("/api/message", (req, res) => {
     return res.status(400).json({ error: "`history` must be an array of strings." });
   }
 
+  // Return the reply and suggestions
   res.json(getReply(text, history));
 });
 
