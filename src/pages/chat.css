@@ -11,11 +11,12 @@
   box-sizing: border-box;
 }
 
-.chat-page::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url("../assets/chat_bg.png") center / cover no-repeat;
-  opacity: 0.5;
+body:has(.chat-page) {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 50%), rgb(255 255 255 / 50%)),
+    url("../assets/chat_bg.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
