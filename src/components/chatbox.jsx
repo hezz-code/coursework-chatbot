@@ -15,6 +15,8 @@ export default function ChatBox() {
   const [loading, setLoading] = useState(false);
   const logRef = useRef(null);
 
+  const [guarded, setGuarded] = useState(false);
+
   // Keep the newest message in view
   useEffect(() => {
     const el = logRef.current;
@@ -42,7 +44,7 @@ export default function ChatBox() {
       const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, history }),
+        body: JSON.stringify({ text, history, guarded }),
       });
       // Check for server errors
       if (!res.ok) throw new Error(`Server returned ${res.status}`);
@@ -52,6 +54,8 @@ export default function ChatBox() {
       setMessages((prev) => [...prev, { role: "assistant", content: data.reply }]);
       // Update the suggestions
       setSuggestions(data.suggestions);
+      // Update the guarded state
+      setGuarded(data.guarded);
     } catch (err) {
       setMessages((prev) => [
         ...prev,
