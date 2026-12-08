@@ -60,7 +60,7 @@ const responses = [
 ];
 
 const fallback = {
-  reply: "Sorry, I don't know about that yet. Try asking when she was born, crowned, or how long she reigned.",
+  reply: "Sorry, I don't know about that yet. Try asking when I was born, crowned, or how long she reigned.",
   followups: ["When were you born?", "When were you crowned?"],
 };
 
