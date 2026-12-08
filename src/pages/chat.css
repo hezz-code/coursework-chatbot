@@ -6,6 +6,9 @@
   flex-direction: column;
   align-items: center;
   padding: 24px;
+  width: calc(100% + 4rem);
+  margin: -2rem;
+  box-sizing: border-box;
 }
 
 .chat-page::before {
@@ -13,6 +16,6 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("../images/chat_bg.png") center / cover no-repeat;
+  background: url("../assets/chat_bg.png") center / cover no-repeat;
   opacity: 0.5;
 }
