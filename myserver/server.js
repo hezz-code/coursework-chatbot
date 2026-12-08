@@ -2,9 +2,13 @@ import express from "express";
 import cors from "cors";
 
 const app = express();
+const PORT = process.env.PORT ?? 3001;
+
+const MAX_TEXT_LENGTH = 500;
+const MAX_HISTORY_ITEMS = 50;
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: "10kb" }));
 
 // Each entry: keywords to look for, and the reply to give
 const responses = [
@@ -24,7 +28,7 @@ const responses = [
     followups: [],
   },
   {
-    keywords: ["died", "death", "passed", "die", "pass"],
+    keywords: ["died", "death", "passed", "die", "pass away"],
     reply: "Unfortunately, I died on 8 September 2022 at Balmoral Castle, aged 96.",
     followups: [],
   },
@@ -45,7 +49,7 @@ const responses = [
   },
     {
     keywords: ["breakfast"],
-    reply: "Oh, nothing terribly grand, I'm afraid. I tends to prefer something quite simple in the morning like a bowl of cornflakes. ",
+    reply: "Oh, nothing terribly grand, I'm afraid. I tend to prefer something quite simple in the morning like a bowl of cornflakes. ",
     followups: [],
   },
   {
@@ -56,7 +60,7 @@ const responses = [
 ];
 
 const fallback = {
-  reply: "Sorry, I don't know about that yet. Try asking when she was born, crowned, or how long she reigned.",
+  reply: "Sorry, I don't know about that yet. Try asking when I was born, crowned, or how long she reigned.",
   followups: ["When were you born?", "When were you crowned?"],
 };
 
@@ -81,7 +85,6 @@ function getReply(text, history = []) {
 
   // Find the response that matches the input text
   const matchedResponse = findResponse(text.toLowerCase());
-  console.log("Matched response:", matchedResponse);
   
   // Keep track of what has already been asked to avoid repeating suggestions
   const asked = new Set(history.map((message) => message.toLowerCase()));
@@ -96,11 +99,30 @@ function getReply(text, history = []) {
 }
 
 app.post("/api/message", (req, res) => {
-  const { text, history = [] } = req.body;
-  console.log("Received:", text);
-  res.json( getReply(text, history) );
+  // Validate the request body
+  const { text, history = [] } = req.body ?? {};
+
+  if (typeof text !== "string" || !text.trim() || text.length > MAX_TEXT_LENGTH) {
+    return res.status(400).json({ error: "`text` must be a non-empty string (max 500 chars)." });
+  }
+  if (
+    !Array.isArray(history) ||
+    history.length > MAX_HISTORY_ITEMS ||
+    !history.every((m) => typeof m === "string")
+  ) {
+    return res.status(400).json({ error: "`history` must be an array of strings." });
+  }
+
+  // Return the reply and suggestions
+  res.json(getReply(text, history));
 });
 
-app.listen(3001, () => {
-  console.log("Server running on http://localhost:3001");
+// Error handler
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(err.status ?? 500).json({ error: "Something went wrong." });
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
 });
