@@ -7,7 +7,7 @@ export default function ChatBox() {
 
   // State for messages, input, and loading status
   const [messages, setMessages] = useState([
-    { role: "assistant", content: "Hi! How can I help?" },
+    { role: "assistant", content: "Greetings. I am Queen Elizabeth II, what you like to ask me?" },
   ]);
   const [suggestions, setSuggestions] = useState([]);
   
