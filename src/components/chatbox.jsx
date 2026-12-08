@@ -22,9 +22,9 @@ export default function ChatBox() {
   }, [messages, loading]);
 
   // Send a message to the server and handle the response
-  async function sendMessage(e) {
-    e.preventDefault();
-    const text = input.trim();
+  async function sendMessage(text, e) {
+    e?.preventDefault();
+    text = text.trim();
     if (!text || loading) return;
     const history = messages
       .filter((message) => message.role === "user")
@@ -85,7 +85,7 @@ export default function ChatBox() {
             {!loading && suggestions.length > 0 && (
               <div className="pb-suggestions">
                 {suggestions.map((s) => (
-                  <button key={s} onClick={() => setInput(s)}>{s}</button>
+                  <button key={s} onClick={() => sendMessage(s, null)}>{s}</button>
                 ))}
               </div>
             )}
@@ -93,7 +93,7 @@ export default function ChatBox() {
         </div>
 
         {/* Input slot */}
-        <form className="pb-slot" onSubmit={sendMessage}>
+        <form className="pb-slot" onSubmit={(e) => sendMessage(input, e)}>
           <label className="pb-sr" htmlFor="pb-input">Your message</label>
           <input
             id="pb-input"

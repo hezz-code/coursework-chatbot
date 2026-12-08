@@ -51,7 +51,7 @@ const responses = [
   {
     keywords: ["ask you", "what can i ask"],
     reply: "You can ask me when I was born, died, how long my reign was, my favourite breakfast etc.", /* change later */
-    followups: [],
+    followups: ["When were you born?", "When were you crowned?", "How long was your reign?"],
   },
 ];
 
