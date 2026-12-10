@@ -158,7 +158,7 @@ app.post("/api/message", (req, res) => {
   }
 
   // Return the reply and suggestions
-  res.json(getReply(text, history));
+  res.json(getReply(text, history, guarded));
 });
 
 // Error handler
