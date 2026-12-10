@@ -151,3 +151,45 @@
 
 /* Visually hidden label for screen readers */
 .pb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.pb-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(8px, 2vw, 28px);
+  width: min(100%, 1100px);
+  margin: 0 auto;
+}
+
+.pb-guard {
+  display: block;
+  width: min(100%, 220px);
+  max-height: min(68vh, 560px);
+  object-fit: contain;
+  justify-self: center;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 350ms ease, transform 350ms ease;
+  pointer-events: none;
+}
+
+.pb-guard--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 700px) {
+  .pb-layout {
+    display: block;
+  }
+
+  .pb-guard {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-guard {
+    transition: none;
+  }
+}
