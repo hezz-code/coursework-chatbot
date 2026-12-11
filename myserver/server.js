@@ -82,8 +82,8 @@ const apologies = {
 };
 
 const guardedFallback = {
-    reply: 'I shall not answer until you apologise to the Queen.',
-    followups: [],
+    reply: 'You must first apologize to the Queen.',
+    followups: ['My apologies', 'I am sorry'],
 };
 
 // Convert an array of words into a regex that matches any of them as whole words, case-insensitive
@@ -118,7 +118,7 @@ function getReply(text, history = [], guarded) {
       return { guarded: false, reply: apologies.reply, suggestions: [] };
     }
     // If the user is still rude, remain in guarded state and return the guarded fallback reply
-    return { guarded: true, reply: guardedFallback.reply, suggestions: [] };
+    return { guarded: true, reply: guardedFallback.reply, suggestions: guardedFallback.followups };
   }
 
   // If the user is rude, enter guarded state and return the insult reply

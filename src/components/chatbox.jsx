@@ -53,7 +53,10 @@ export default function ChatBox() {
       const data = await res.json();
       console.log(data);
       // Add the server's reply to the messages
-      setMessages((prev) => [...prev, { role: "assistant", content: data.reply }]);
+      setMessages((prev) => [
+        ...prev, 
+        { role: "assistant", content: data.reply, guarded: data.guarded },
+      ]);
       // Update the suggestions
       setSuggestions(data.suggestions);
       // Update the guarded state
@@ -92,7 +95,7 @@ export default function ChatBox() {
           <div className="pb-background">
             <div className="pb-log" ref={logRef} role="log" aria-live="polite" aria-label="Conversation">
               {messages.map((m, i) => (
-                <p key={i} className={`pb-msg pb-msg--${m.role}`}>
+                <p key={i} className={`pb-msg pb-msg--${m.role}${m.role === "assistant" && m.guarded ? " pb-msg--guarded" : ""}`}>
                   {m.content}
                 </p>
               ))}
