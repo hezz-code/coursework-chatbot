@@ -1,3 +1,19 @@
+/**
+ * @fileoverview Terms of Service page. Currently shows placeholder text; intended to
+ * hold the site's terms of service. Served at the `/terms` route.
+ */
+
+/**
+ * Terms of Service page component.
+ *
+ * Renders the page heading and the terms of service text. Takes no props.
+ * Rendered at `/terms` inside the `WithJumbotron` layout in `App.jsx` and
+ * linked from the footer.
+ *
+ * @component
+ * @todo Replace the placeholder (lorem ipsum) text with the real terms of service.
+ * @returns {JSX.Element} The rendered terms of service page.
+ */
 function TermsOfService() {
   return (
     <div className="terms-page">

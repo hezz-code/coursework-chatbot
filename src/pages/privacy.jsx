@@ -1,4 +1,19 @@
+/**
+ * @fileoverview Privacy page. Currently shows placeholder text; intended to
+ * hold the site's privacy policy. Served at the `/privacy` route.
+ */
 
+/**
+ * Privacy page component.
+ *
+ * Renders the page heading and the privacy policy text. Takes no props.
+ * Rendered at `/privacy` inside the `WithJumbotron` layout in `App.jsx` and
+ * linked from the footer.
+ *
+ * @component
+ * @todo Replace the placeholder (lorem ipsum) text with the real privacy policy.
+ * @returns {JSX.Element} The rendered privacy page.
+ */
 function Privacy() {
   return (
     <div className="privacy-page">

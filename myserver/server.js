@@ -1,16 +1,59 @@
+/**
+ * @fileoverview Express server for a "Queen" chatbot. Matches keywords in the
+ * user's message to canned replies, suggests follow-up questions, and supports
+ * a "guarded" state that is entered when the user is rude and exited when they
+ * apologise.
+ */
+
 import express from "express";
 import cors from "cors";
 
 const app = express();
+
+/**
+ * Port the server listens on.
+ * @constant {number}
+ */
 const PORT = 3001;
 
+/**
+ * Maximum allowed length of a single user message, in characters.
+ * @constant {number}
+ */
 const MAX_TEXT_LENGTH = 500;
+
+/**
+ * Maximum number of previous messages accepted in the request `history`.
+ * @constant {number}
+ */
 const MAX_HISTORY_ITEMS = 50;
 
 app.use(cors());
 app.use(express.json({ limit: "10kb" }));
 
-// Each entry: keywords to look for, and the reply to give
+/**
+ * A canned response and the keywords that trigger it.
+ *
+ * @typedef {Object} ResponseEntry
+ * @property {string[]} keywords - Words/phrases that trigger this response (matched as whole words, case-insensitive).
+ * @property {string} reply - The text sent back to the user.
+ * @property {string[]} followups - Suggested follow-up questions to offer the user.
+ */
+
+/**
+ * The result returned by {@link getReply} and sent to the client.
+ *
+ * @typedef {Object} ReplyResult
+ * @property {boolean} guarded - Whether the conversation is (still) in the guarded state.
+ * @property {string} reply - The text reply to show the user.
+ * @property {string[]} suggestions - Up to 2 follow-up questions not yet asked.
+ */
+
+/**
+ * Standard responses, checked in order. The first entry with a matching
+ * keyword wins.
+ * @type {ResponseEntry[]}
+ */
 const responses = [
   {
     keywords: ["hello", "hi", "hey"],
@@ -37,17 +80,17 @@ const responses = [
     reply: "I reigned for 70 years, from 1952 to 2022, the longest of any British monarch.",
     followups: [],
   },
-    {
+  {
     keywords: ["bye"],
     reply: "Cheerio",
     followups: [],
   },
-    {
+  {
     keywords: ["stupid", "idiot"],
     reply: "Oh my, thats rude.",
     followups: [],
   },
-    {
+  {
     keywords: ["breakfast"],
     reply: "Oh, nothing terribly grand, I'm afraid. I tend to prefer something quite simple in the morning like a bowl of cornflakes. ",
     followups: [],
@@ -59,58 +102,119 @@ const responses = [
   },
 ];
 
+/**
+ * Reply used when no entry in {@link responses} matches the message.
+ * @type {{reply: string, followups: string[]}}
+ */
 const fallback = {
   reply: "Sorry, I don't know about that yet. Try asking when I was born, crowned, or how long she reigned.",
   followups: ["When were you born?", "When were you crowned?"],
 };
 
+/**
+ * Escapes characters that have special meaning in regular expressions so a
+ * string can be safely embedded in a `RegExp`.
+ *
+ * @param {string} str - The raw string to escape.
+ * @returns {string} The escaped string.
+ */
 function escapeRegex(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 // Guarded state responses
+
+/**
+ * Keywords that put the conversation into the guarded state, and the reply given.
+ * @type {{keywords: string[], reply: string, followups: string[]}}
+ */
 const insults = {
-    keywords: ['stupid', 'idiot', 'dumb', 'moron'],
-    reply: 'How dare you! Apologise to the Queen at once.',
-    followups: [],
+  keywords: ["stupid", "idiot", "dumb", "moron"],
+  reply: "How dare you! Apologise to the Queen at once.",
+  followups: [],
 };
 
+/**
+ * Keywords that take the conversation out of the guarded state, and the reply given.
+ * @type {{keywords: string[], reply: string, followups: string[]}}
+ */
 const apologies = {
-    keywords: ['sorry', 'apologise', 'apologize', 'apologies'],
-    reply: 'Apology accepted. How may I help you?',
-    followups: [],
+  keywords: ["sorry", "apologise", "apologize", "apologies"],
+  reply: "Apology accepted. How may I help you?",
+  followups: [],
 };
 
+/**
+ * Reply used while guarded and the user has not yet apologised.
+ * @type {{reply: string, followups: string[]}}
+ */
 const guardedFallback = {
-    reply: 'You must first apologize to the Queen.',
-    followups: ['My apologies', 'I am sorry'],
+  reply: "You must first apologize to the Queen.",
+  followups: ["My apologies", "I am sorry"],
 };
 
-// Convert an array of words into a regex that matches any of them as whole words, case-insensitive
-const toRegex = (words) => new RegExp(`\\b(${words.join('|')})\\b`, 'i');
+/**
+ * Converts an array of words into a regex that matches any of them as whole
+ * words, case-insensitive.
+ *
+ * @param {string[]} words - Words to match.
+ * @returns {RegExp} A case-insensitive, whole-word regular expression.
+ */
+const toRegex = (words) => new RegExp(`\\b(${words.join("|")})\\b`, "i");
+
+/** @type {RegExp} Matches any word in {@link insults}. */
 const INSULT_RE = toRegex(insults.keywords);
+
+/** @type {RegExp} Matches any word in {@link apologies}. */
 const APOLOGY_RE = toRegex(apologies.keywords);
 
-// Function to check if a message is rude or apologetic
+/**
+ * Checks whether a message contains an insult.
+ *
+ * @param {string} text - The user's message.
+ * @returns {boolean} `true` if the message is rude.
+ */
 const isRude = (text) => INSULT_RE.test(text);
+
+/**
+ * Checks whether a message contains an apology.
+ *
+ * @param {string} text - The user's message.
+ * @returns {boolean} `true` if the message contains an apology keyword.
+ */
 const isApology = (text) => APOLOGY_RE.test(text);
 
-
+/**
+ * Finds the first response whose keywords match the message as whole words.
+ *
+ * @param {string} message - The (lower-cased) user message to match against.
+ * @returns {ResponseEntry | typeof fallback} The matching entry, or the fallback if none match.
+ */
 function findResponse(message) {
   // Find the first response that has a keyword matching the message, or return the fallback if none match
   return (
     responses.find((response) =>
-      response.keywords.some((keyword) => 
+      response.keywords.some((keyword) =>
         new RegExp(`\\b${escapeRegex(keyword)}\\b`, "i").test(message)
       )
     ) ?? fallback
   );
 }
 
+/**
+ * Works out the reply to a user message, taking the guarded state into account.
+ *
+ * - If guarded: an apology (without an insult) lifts the guard; anything else
+ *   keeps the guard and returns the guarded fallback.
+ * - If not guarded: an insult enters the guarded state; otherwise the message
+ *   is matched against {@link responses}.
+ *
+ * @param {string} text - The user's message.
+ * @param {string[]} [history=[]] - Previous user messages, used to avoid repeating suggestions.
+ * @param {boolean} guarded - Whether the conversation is currently in the guarded state.
+ * @returns {ReplyResult} The reply, up to 2 unasked follow-up suggestions, and the new guarded state.
+ */
 function getReply(text, history = [], guarded) {
-  // Find the response that matches the input text
-  // Return the reply and up to 2 follow-up suggestions that haven't been asked yet and the current guarded state
-
   // Guarded state handling
   if (guarded) {
     // Only accept the apology if it isn't also an insult ("sorry, you idiot")
@@ -126,10 +230,9 @@ function getReply(text, history = [], guarded) {
     return { guarded: true, reply: insults.reply, suggestions: [] };
   }
 
-
   // Find the response that matches the input text
   const matchedResponse = findResponse(text.toLowerCase());
-  
+
   // Keep track of what has already been asked to avoid repeating suggestions
   const asked = new Set(history.map((message) => message.toLowerCase()));
   asked.add(text.toLowerCase());
@@ -138,10 +241,24 @@ function getReply(text, history = [], guarded) {
   const suggestions = matchedResponse.followups
     .filter((suggestion) => !asked.has(suggestion.toLowerCase()))
     .slice(0, 2);
-  
-  return { guarded: false, reply: matchedResponse.reply, suggestions};
+
+  return { guarded: false, reply: matchedResponse.reply, suggestions };
 }
 
+/**
+ * POST /api/message
+ *
+ * Request body:
+ * - `text` {string} - The user's message (required, non-empty, max {@link MAX_TEXT_LENGTH} chars).
+ * - `history` {string[]} - Previous user messages (optional, max {@link MAX_HISTORY_ITEMS}).
+ * - `guarded` {boolean} - Whether the conversation is currently guarded (optional, default `false`).
+ *
+ * Responds with a {@link ReplyResult} as JSON, or `400` with `{ error }` if validation fails.
+ *
+ * @param {import("express").Request} req - Express request.
+ * @param {import("express").Response} res - Express response.
+ * @returns {void}
+ */
 app.post("/api/message", (req, res) => {
   // Validate the request body
   const { text, history = [], guarded = false } = req.body ?? {};
@@ -161,7 +278,16 @@ app.post("/api/message", (req, res) => {
   res.json(getReply(text, history, guarded));
 });
 
-// Error handler
+/**
+ * Global error-handling middleware. Logs the error and returns a generic
+ * JSON message so internal details aren't leaked to the client.
+ *
+ * @param {Error & {status?: number}} err - The error thrown by a handler or middleware.
+ * @param {import("express").Request} req - Express request.
+ * @param {import("express").Response} res - Express response.
+ * @param {import("express").NextFunction} _next - Unused, but required for Express to treat this as an error handler.
+ * @returns {void}
+ */
 app.use((err, req, res, _next) => {
   console.error(err);
   res.status(err.status ?? 500).json({ error: "Something went wrong." });
