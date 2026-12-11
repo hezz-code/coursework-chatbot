@@ -109,7 +109,7 @@ function findResponse(message) {
 
 function getReply(text, history = [], guarded) {
   // Find the response that matches the input text
-  // Return the reply and up to 2 follow-up suggestions that haven't been asked yet
+  // Return the reply and up to 2 follow-up suggestions that haven't been asked yet and the current guarded state
 
   // Guarded state handling
   if (guarded) {
