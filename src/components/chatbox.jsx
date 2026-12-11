@@ -61,7 +61,7 @@ export default function ChatBox() {
       setSuggestions(data.suggestions);
       // Update the guarded state
       setGuarded(data.guarded);
-    } catch (err) {
+    } catch {
       setMessages((prev) => [
         ...prev,
         { role: "assistant", content: "Sorry, I couldn't reach the server." },

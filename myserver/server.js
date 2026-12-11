@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 
 const app = express();
-const PORT = process.env.PORT ?? 3001;
+const PORT = 3001;
 
 const MAX_TEXT_LENGTH = 500;
 const MAX_HISTORY_ITEMS = 50;
@@ -162,7 +162,7 @@ app.post("/api/message", (req, res) => {
 });
 
 // Error handler
-app.use((err, req, res, next) => {
+app.use((err, req, res, _next) => {
   console.error(err);
   res.status(err.status ?? 500).json({ error: "Something went wrong." });
 });
