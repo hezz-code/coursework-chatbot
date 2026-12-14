@@ -56,41 +56,6 @@ app.use(express.json({ limit: "10kb" }));
  */
 const responses = [
   {
-    keywords: ["born", "birth"],
-    reply: "I was born on 21 April 1926 in Mayfair, London.",
-    followups: [],
-  },
-  {
-    keywords: ["crowned", "coronation"],
-    reply: "I was crowned on 2 June 1953 at Westminster Abbey.",
-    followups: [],
-  },
-  {
-    keywords: ["died", "death", "passed", "die", "pass away"],
-    reply: "Unfortunately, I died on 8 September 2022 at Balmoral Castle, aged 96.",
-    followups: [],
-  },
-  {
-    keywords: ["reign", "how long"],
-    reply: "I reigned for 70 years, from 1952 to 2022, the longest of any British monarch.",
-    followups: [],
-  },
-  {
-    keywords: ["bye"],
-    reply: "Cheerio",
-    followups: [],
-  },
-  {
-    keywords: ["stupid", "idiot"],
-    reply: "Oh my, thats rude.",
-    followups: [],
-  },
-  {
-    keywords: ["breakfast"],
-    reply: "Oh, nothing terribly grand, I'm afraid. I tend to prefer something quite simple in the morning like a bowl of cornflakes. ",
-    followups: [],
-  },
-  {
     keywords: ["ask you", "what can i ask"],
     reply: "You can ask me when I was born, died, how long my reign was, my favourite breakfast etc.", /* change later */
     followups: ["When were you born?", "When were you crowned?", "How long was your reign?"],
@@ -134,11 +99,6 @@ const responses = [
     keywords: ["breakfast"],
     reply: "Oh, nothing terribly grand, I'm afraid. I tend to prefer something quite simple in the morning like a bowl of cornflakes. ",
     followups: [],
-  },
-  {
-    keywords: ["ask you", "what can i ask"],
-    reply: "You can ask me when I was born, died, how long my reign was, my favourite breakfast etc.", /* change later */
-    followups: ["When were you born?", "When were you crowned?", "How long was your reign?"],
   },
   {
     keywords: ["great-grandchildren", "great grandchildren"],
