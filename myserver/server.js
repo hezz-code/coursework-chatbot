@@ -58,22 +58,22 @@ const responses = [
   {
     keywords: ["born", "birth"],
     reply: "I was born on 21 April 1926 in Mayfair, London.",
-    followups: [],
+    followups: ["When were you crowned?", "What is your full name?"],
   },
   {
     keywords: ["crowned", "coronation"],
     reply: "I was crowned on 2 June 1953 at Westminster Abbey.",
-    followups: [],
+    followups: ["When were you crowned?", "What is your full name?"],
   },
   {
     keywords: ["died", "death", "passed", "die", "pass away"],
     reply: "Unfortunately, I died on 8 September 2022 at Balmoral Castle, aged 96.",
-    followups: [],
+    followups: ["Where are you buried?", "Who was your successor?"],
   },
   {
     keywords: ["reign", "how long"],
     reply: "I reigned for 70 years, from 1952 to 2022, the longest of any British monarch.",
-    followups: [],
+    followups: ["When did you become Queen?", "How many prime ministers did you have?"],
   },
   {
     keywords: ["bye"],
@@ -88,22 +88,29 @@ const responses = [
   {
     keywords: ["breakfast"],
     reply: "Oh, nothing terribly grand, I'm afraid. I tend to prefer something quite simple in the morning like a bowl of cornflakes. ",
-    followups: [],
+    followups: ["What was your favourite drink?", "Did you have any pets?"],
   },
   {
     keywords: ["ask you", "what can i ask"],
     reply: "You can ask me when I was born, died, how long my reign was, my favourite breakfast etc.", /* change later */
-    followups: ["When were you born?", "When were you crowned?", "How long was your reign?"],
+    followups: ["When were you born?", "When were you crowned?", "When were you born?",
+  "Where were you born?",
+  "When were you crowned?",
+  "How old were you when you became Queen?",
+  "How long was your reign?",
+  "Who did you marry?",
+  "How did you meet Prince Philip?",
+  "How many children did you have?",
+  "What were your children's names?",
+  "What was your favourite breakfast?",
+  "What was your favourite food?",
+  "Why did you love corgis?",
+  "What were your favourite hobbies?",]
   },
   {
     keywords: ["hello", "hi", "hey"],
     reply: "Hello. What would you like to ask me?",
     followups: ["When were you born?", "How long was your reign?"],
-  },
-  {
-    keywords: ["born", "birth"],
-    reply: "I was born on 21 April 1926 in Mayfair, London.",
-    followups: [],
   },
   {
     keywords: ["crowned", "coronation"],
@@ -148,112 +155,112 @@ const responses = [
   {
     keywords: ["first corgi"],
     reply: "Her name was Susan, a present for my 18th birthday.",
-    followups: [],
+    followups: ["How many grandchildren did you have?", "Who was your first grandchild?"],
   },
   {
     keywords: ["ascot", "estimate"],
     reply: "Yes, my filly Estimate won the Gold Cup at Royal Ascot in 2013.",
-    followups: [],
+    followups: ["Did you like horses?", "What was your first pony called?"],
   },
   {
     keywords: ["found out", "kenya"],
     reply: "I was in Kenya, on a royal tour.",
-    followups: [],
+    followups: ["When did you become Queen?", "When was your coronation?"],
   },
   {
     keywords: ["first prime minister", "churchill"],
     reply: "Winston Churchill was my first Prime Minister.",
-    followups: [],
+    followups: ["Who was your last prime minister?", "How many prime ministers did you have?"],
   },
   {
     keywords: ["full name"],
     reply: "My full name was Elizabeth Alexandra Mary.",
-    followups: [],
+    followups: ["Did you have a nickname?", "What is your surname?"],
   },
   {
     keywords: ["nickname", "lilibet"],
     reply: "My family called me Lilibet, from how I said my own name as a little girl.",
-    followups: [],
+    followups: ["Who were your parents?", "Did you have any siblings?"],
   },
   {
     keywords: ["parents", "mother", "father"],
     reply: "My parents were King George VI and Queen Elizabeth, later known as the Queen Mother.",
-    followups: [],
+    followups: ["Did you have any siblings?", "Who was your grandfather?"],
   },
   {
     keywords: ["siblings", "sister", "margaret"],
     reply: "I had one younger sister, Princess Margaret, born in 1930.",
-    followups: [],
+    followups: ["Who were your parents?", "What did you do on VE Day?"],
   },
   {
     keywords: ["grandfather", "george v"],
     reply: "My paternal grandfather was King George V.",
-    followups: [],
+    followups: ["Tell me about the abdication", "What was your first pony called?"],
   },
   {
     keywords: ["uncle", "abdicate", "abdication"],
     reply: "My uncle, Edward VIII, abdicated in 1936 to marry Wallis Simpson.",
-    followups: [],
+    followups: ["Who were your parents?", "When did you become Queen?"],
   },
   {
     keywords: ["school", "educated", "education"],
     reply: "I was educated at home, with governesses and private tutors.",
-    followups: [],
+    followups: ["Did you speak French?", "Did you join the Girl Guides?"],
   },
   {
     keywords: ["french", "languages"],
     reply: "Yes, I spoke French fluently.",
-    followups: [],
+    followups: ["Where were you educated?", "How many countries did you visit?"],
   },
   {
     keywords: ["war", "ats"],
     reply: "In 1945 I joined the Auxiliary Territorial Service and trained as a driver and mechanic.",
-    followups: [],
+    followups: ["What did you do on VE Day?", "When was your first broadcast?"],
   },
   {
     keywords: ["ve day"],
     reply: "My sister and I slipped out and joined the crowds in London.",
-    followups: [],
+    followups: ["What did you do in the war?", "Did you have any siblings?"],
   },
   {
     keywords: ["first broadcast"],
     reply: "I made my first radio broadcast in 1940, to children during the war.",
-    followups: [],
+    followups: ["When was your first Christmas broadcast?", "What did you do in the war?"],
   },
   {
     keywords: ["marry", "husband", "philip"],
     reply: "I married Prince Philip, Duke of Edinburgh.",
-    followups: [],
+    followups: ["When was your wedding?", "Tell me about your engagement ring"],
   },
   {
     keywords: ["wedding", "married"],
     reply: "Our wedding was on 20 November 1947 at Westminster Abbey.",
-    followups: [],
+    followups: ["Who designed your dress?", "Where was your honeymoon?"],
   },
   {
     keywords: ["dress", "designed"],
     reply: "Norman Hartnell designed my wedding dress.",
-    followups: [],
+    followups: ["Did you have bridesmaids?", "Where was your honeymoon?"],
   },
   {
     keywords: ["honeymoon"],
     reply: "We honeymooned at Broadlands in Hampshire and at Birkhall in Scotland.",
-    followups: [],
+    followups: ["How many children did you have?", "How long were you married?"],
   },
   {
     keywords: ["children"],
     reply: "I had four children: Charles, Anne, Andrew and Edward.",
-    followups: [],
+    followups: ["How many grandchildren did you have?", "Who was your successor?"],
   },
   {
     keywords: ["grandchildren"],
     reply: "I had eight grandchildren.",
-    followups: [],
+    followups: ["Who was your first grandchild?", "Did you have any great-grandchildren?"],
   },
   {
     keywords: ["surname", "last name"],
     reply: "The family name is Windsor. Some of my descendants use Mountbatten-Windsor.",
-    followups: [],
+    followups: ["What is your full name?", "Did you have a nickname?"],
   },
   {
     keywords: ["dogs", "corgi", "corgis", "pets"],
@@ -390,8 +397,79 @@ const responses = [
     reply: "My eldest son succeeded me as King Charles III.",
     followups: [],
   },
-];
+    {
+    keywords: ["how long were you married"],
+    reply: "Philip and I were married for 73 years, until his death in 2021.",
+    followups: [],
+  },
+  {
+    keywords: ["who crowned you", "archbishop"],
+    reply: "Geoffrey Fisher, the Archbishop of Canterbury, placed the crown on my head.",
+    followups: [],
+  },
+  {
+    keywords: ["bridesmaid", "bridesmaids"],
+    reply: "I had eight bridesmaids, including my sister Margaret.",
+    followups: [],
+  },
+  {
+    keywords: ["engagement ring"],
+    reply: "My ring was made with diamonds from a tiara belonging to Philip's mother.",
+    followups: [],
+  },
+  {
+    keywords: ["first grandchild", "eldest grandchild"],
+    reply: "My first grandchild was Peter Phillips, born in 1977.",
+    followups: [],
+  },
+  {
+    keywords: ["tall", "height"],
+    reply: "I was not terribly tall, about 5 feet 3 inches.",
+    followups: [],
+  },
+  {
+    keywords: ["drink", "cocktail"],
+    reply: "I was rather partial to a gin and Dubonnet.",
+    followups: [],
+  },
+  {
+    keywords: ["girl guide", "girl guides"],
+    reply: "Yes, I became a Girl Guide in 1937.",
+    followups: [],
+  },
+  {
+    keywords: ["swan", "swans"],
+    reply: "The Crown may claim any unmarked mute swan on open water in England and Wales.",
+    followups: [],
+  },
+  {
+    keywords: ["email"],
+    reply: "I sent my first email in 1976, which was rather early for such things.",
+    followups: [],
+  },
+  {
+    keywords: ["instagram"],
+    reply: "I shared my first Instagram post in 2019, during a trip to the Science Museum.",
+    followups: [],
+  },
+  {
+    keywords: ["moon", "apollo"],
+    reply: "I sent a goodwill message that was left on the Moon by the Apollo 11 astronauts.",
+    followups: [],
+  },
+  {
+    keywords: ["ireland"],
+    reply: "In 2011 I made a state visit to the Republic of Ireland, the first by a British monarch since its independence.",
+    followups: [],
+  },
+  {
+    keywords: ["sapphire jubilee"],
+    reply: "My Sapphire Jubilee was in 2017, marking 65 years.",
+    followups: [],
+  },
 
+
+];
 /**
  * Reply used when no entry in {@link responses} matches the message.
  * @type {{reply: string, followups: string[]}}
