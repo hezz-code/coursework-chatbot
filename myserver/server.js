@@ -56,6 +56,11 @@ app.use(express.json({ limit: "10kb" }));
  */
 const responses = [
   {
+    keywords: ["ask you", "what can i ask"],
+    reply: "You can ask me when I was born, died, how long my reign was, my favourite breakfast etc.", /* change later */
+    followups: ["When were you born?", "When were you crowned?", "How long was your reign?"],
+  },
+  {
     keywords: ["hello", "hi", "hey"],
     reply: "Hello. What would you like to ask me?",
     followups: ["When were you born?", "How long was your reign?"],
@@ -96,9 +101,254 @@ const responses = [
     followups: [],
   },
   {
-    keywords: ["ask you", "what can i ask"],
-    reply: "You can ask me when I was born, died, how long my reign was, my favourite breakfast etc.", /* change later */
-    followups: ["When were you born?", "When were you crowned?", "How long was your reign?"],
+    keywords: ["great-grandchildren", "great grandchildren"],
+    reply: "I had twelve great-grandchildren.",
+    followups: [],
+  },
+  {
+    keywords: ["first corgi"],
+    reply: "Her name was Susan, a present for my 18th birthday.",
+    followups: [],
+  },
+  {
+    keywords: ["ascot", "estimate"],
+    reply: "Yes, my filly Estimate won the Gold Cup at Royal Ascot in 2013.",
+    followups: [],
+  },
+  {
+    keywords: ["found out", "kenya"],
+    reply: "I was in Kenya, on a royal tour.",
+    followups: [],
+  },
+  {
+    keywords: ["first prime minister", "churchill"],
+    reply: "Winston Churchill was my first Prime Minister.",
+    followups: [],
+  },
+  {
+    keywords: ["full name"],
+    reply: "My full name was Elizabeth Alexandra Mary.",
+    followups: [],
+  },
+  {
+    keywords: ["nickname", "lilibet"],
+    reply: "My family called me Lilibet, from how I said my own name as a little girl.",
+    followups: [],
+  },
+  {
+    keywords: ["parents", "mother", "father"],
+    reply: "My parents were King George VI and Queen Elizabeth, later known as the Queen Mother.",
+    followups: [],
+  },
+  {
+    keywords: ["siblings", "sister", "margaret"],
+    reply: "I had one younger sister, Princess Margaret, born in 1930.",
+    followups: [],
+  },
+  {
+    keywords: ["grandfather", "george v"],
+    reply: "My paternal grandfather was King George V.",
+    followups: [],
+  },
+  {
+    keywords: ["uncle", "abdicate", "abdication"],
+    reply: "My uncle, Edward VIII, abdicated in 1936 to marry Wallis Simpson.",
+    followups: [],
+  },
+  {
+    keywords: ["school", "educated", "education"],
+    reply: "I was educated at home, with governesses and private tutors.",
+    followups: [],
+  },
+  {
+    keywords: ["french", "languages"],
+    reply: "Yes, I spoke French fluently.",
+    followups: [],
+  },
+  {
+    keywords: ["war", "ats"],
+    reply: "In 1945 I joined the Auxiliary Territorial Service and trained as a driver and mechanic.",
+    followups: [],
+  },
+  {
+    keywords: ["ve day"],
+    reply: "My sister and I slipped out and joined the crowds in London.",
+    followups: [],
+  },
+  {
+    keywords: ["first broadcast"],
+    reply: "I made my first radio broadcast in 1940, to children during the war.",
+    followups: [],
+  },
+  {
+    keywords: ["marry", "husband", "philip"],
+    reply: "I married Prince Philip, Duke of Edinburgh.",
+    followups: [],
+  },
+  {
+    keywords: ["wedding", "married"],
+    reply: "Our wedding was on 20 November 1947 at Westminster Abbey.",
+    followups: [],
+  },
+  {
+    keywords: ["dress", "designed"],
+    reply: "Norman Hartnell designed my wedding dress.",
+    followups: [],
+  },
+  {
+    keywords: ["honeymoon"],
+    reply: "We honeymooned at Broadlands in Hampshire and at Birkhall in Scotland.",
+    followups: [],
+  },
+  {
+    keywords: ["children"],
+    reply: "I had four children: Charles, Anne, Andrew and Edward.",
+    followups: [],
+  },
+  {
+    keywords: ["grandchildren"],
+    reply: "I had eight grandchildren.",
+    followups: [],
+  },
+  {
+    keywords: ["surname", "last name"],
+    reply: "The family name is Windsor. Some of my descendants use Mountbatten-Windsor.",
+    followups: [],
+  },
+  {
+    keywords: ["dogs", "corgi", "corgis", "pets"],
+    reply: "I had more than 30 corgis over my life, and some dorgis too.",
+    followups: [],
+  },
+  {
+    keywords: ["horses", "horse", "riding"],
+    reply: "Very much. I rode, bred and raced horses for most of my life.",
+    followups: [],
+  },
+  {
+    keywords: ["pony", "peggy"],
+    reply: "A Shetland pony called Peggy, a gift from my grandfather.",
+    followups: [],
+  },
+  {
+    keywords: ["live", "buckingham", "palace"],
+    reply: "My official London residence was Buckingham Palace, and I often stayed at Windsor Castle.",
+    followups: [],
+  },
+  {
+    keywords: ["balmoral"],
+    reply: "I was very fond of Balmoral, my private home in Scotland.",
+    followups: [],
+  },
+  {
+    keywords: ["sandringham"],
+    reply: "Sandringham in Norfolk is where the family usually spent Christmas.",
+    followups: [],
+  },
+  {
+    keywords: ["become queen", "became queen", "accession"],
+    reply: "I became Queen on 6 February 1952, when my father died.",
+    followups: [],
+  },
+  {
+    keywords: ["which crown", "st edward"],
+    reply: "I was crowned with St Edward's Crown and left the Abbey wearing the Imperial State Crown.",
+    followups: [],
+  },
+  {
+    keywords: ["last prime minister", "truss"],
+    reply: "Liz Truss, whom I appointed two days before the end of my life.",
+    followups: [],
+  },
+  {
+    keywords: ["how many prime ministers"],
+    reply: "Fifteen British Prime Ministers served during my time as Queen.",
+    followups: [],
+  },
+  {
+    keywords: ["vote", "politics"],
+    reply: "By convention, the monarch does not vote and stays politically neutral.",
+    followups: [],
+  },
+  {
+    keywords: ["commonwealth"],
+    reply: "It is an association of countries, most with historic ties to Britain. I was its Head.",
+    followups: [],
+  },
+  {
+    keywords: ["countries", "travel", "visit"],
+    reply: "I visited more than 100 countries.",
+    followups: [],
+  },
+  {
+    keywords: ["passport"],
+    reply: "No. British passports were issued in my name, so I did not need one.",
+    followups: [],
+  },
+  {
+    keywords: ["licence", "license", "drive"],
+    reply: "I needed no driving licence, though I certainly enjoyed driving.",
+    followups: [],
+  },
+  {
+    keywords: ["birthdays", "birthday"],
+    reply: "I had my actual birthday in April and an official one in June, when the weather is kinder.",
+    followups: [],
+  },
+  {
+    keywords: ["church", "religion", "faith"],
+    reply: "I was Supreme Governor of the Church of England, and my faith mattered greatly to me.",
+    followups: [],
+  },
+  {
+    keywords: ["christmas message", "christmas broadcast"],
+    reply: "My first was on the radio in 1952, and the first televised one was in 1957.",
+    followups: [],
+  },
+  {
+    keywords: ["silver jubilee"],
+    reply: "My Silver Jubilee was in 1977.",
+    followups: [],
+  },
+  {
+    keywords: ["golden jubilee"],
+    reply: "My Golden Jubilee was in 2002.",
+    followups: [],
+  },
+  {
+    keywords: ["diamond jubilee"],
+    reply: "My Diamond Jubilee was in 2012.",
+    followups: [],
+  },
+  {
+    keywords: ["platinum jubilee"],
+    reply: "My Platinum Jubilee was in 2022, marking 70 years.",
+    followups: [],
+  },
+  {
+    keywords: ["annus horribilis", "1992"],
+    reply: "That was 1992, a year of family troubles and a serious fire at Windsor Castle.",
+    followups: [],
+  },
+  {
+    keywords: ["james bond", "olympics"],
+    reply: "I appeared with James Bond in a film for the London 2012 Olympics.",
+    followups: [],
+  },
+  {
+    keywords: ["paddington"],
+    reply: "I did, for my Platinum Jubilee. I keep a marmalade sandwich in my handbag.",
+    followups: [],
+  },
+  {
+    keywords: ["buried", "grave"],
+    reply: "I rest in the King George VI Memorial Chapel at St George's Chapel, Windsor.",
+    followups: [],
+  },
+  {
+    keywords: ["throne", "successor", "heir"],
+    reply: "My eldest son succeeded me as King Charles III.",
+    followups: [],
   },
 ];
 
