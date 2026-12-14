@@ -95,12 +95,19 @@ h3 {
 
 .footer {
   display: flex;
+  margin-top: auto;
   background-color: #EDEEF5;
   justify-content: center;
   align-items: center;
   padding: 0.67rem 1.34rem;
   color: #000E5A;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .footer ul { 
@@ -146,6 +153,7 @@ h3 {
 .image-text {
   display: flex;
   align-items: center;
+  justify-content: center;
   height: 100%;
   margin-bottom: 100px;
 }
@@ -153,6 +161,7 @@ h3 {
 .image-text-reverse {
   display: flex;
   align-items: center;
+  justify-content: center;
   height: 100%;
 }
 
@@ -225,6 +234,7 @@ h3 {
   text-align: center;
 }
 
+.image-text p,
 .image-text-reverse p {
   font-size: 1.25rem;
 }
@@ -467,6 +477,18 @@ h3 {
   margin: 5px 0 65px;
 }
 
+.image-text,
+.image-text-reverse {
+  gap: 8rem; /* bigger number = more space */
+}
+
+.image-text p,
+.image-text-reverse p {
+  max-width: 550px;
+  margin-left: auto;  /* these two keep it centred under the title */
+  margin-right: auto;
+}
+
 @media (max-width: 1100px) {
   .image-text,
   .image-text-reverse {
@@ -481,7 +503,7 @@ h3 {
 
 /* Stack image and text on top of each other */
 
-@media (max-width: 800px) {
+@media (max-width: 1000px) {
   .image-text,
   .image-text-reverse {
     flex-direction: column;
@@ -555,6 +577,12 @@ h3 {
     font-size: 32px;
     margin-bottom: 40px;
   }
+
+  .image-text p,
+  .image-text-reverse p {
+    font-size: 1.1rem;
+  }
+
 }
 
 @media (max-width: 400px) {

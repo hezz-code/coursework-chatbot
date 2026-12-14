@@ -58,22 +58,22 @@ const responses = [
   {
     keywords: ["born", "birth"],
     reply: "I was born on 21 April 1926 in Mayfair, London.",
-    followups: ["When were you crowned?", "What is your full name?"],
+    followups: [],
   },
   {
     keywords: ["crowned", "coronation"],
     reply: "I was crowned on 2 June 1953 at Westminster Abbey.",
-    followups: ["When were you crowned?", "What is your full name?"],
+    followups: [],
   },
   {
     keywords: ["died", "death", "passed", "die", "pass away"],
     reply: "Unfortunately, I died on 8 September 2022 at Balmoral Castle, aged 96.",
-    followups: ["Where are you buried?", "Who was your successor?"],
+    followups: [],
   },
   {
     keywords: ["reign", "how long"],
     reply: "I reigned for 70 years, from 1952 to 2022, the longest of any British monarch.",
-    followups: ["When did you become Queen?", "How many prime ministers did you have?"],
+    followups: [],
   },
   {
     keywords: ["bye"],
@@ -88,7 +88,7 @@ const responses = [
   {
     keywords: ["breakfast"],
     reply: "Oh, nothing terribly grand, I'm afraid. I tend to prefer something quite simple in the morning like a bowl of cornflakes. ",
-    followups: ["What was your favourite drink?", "Did you have any pets?"],
+    followups: [],
   },
   {
     keywords: ["ask you", "what can i ask"],
@@ -141,11 +141,6 @@ const responses = [
     keywords: ["breakfast"],
     reply: "Oh, nothing terribly grand, I'm afraid. I tend to prefer something quite simple in the morning like a bowl of cornflakes. ",
     followups: [],
-  },
-  {
-    keywords: ["ask you", "what can i ask"],
-    reply: "You can ask me when I was born, died, how long my reign was, my favourite breakfast etc.", /* change later */
-    followups: ["When were you born?", "When were you crowned?", "How long was your reign?"],
   },
   {
     keywords: ["great-grandchildren", "great grandchildren"],
