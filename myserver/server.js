@@ -56,11 +56,6 @@ app.use(express.json({ limit: "10kb" }));
  */
 const responses = [
   {
-    keywords: ["hello", "hi", "hey"],
-    reply: "Hello. What would you like to ask me?",
-    followups: ["When were you born?", "How long was your reign?"],
-  },
-  {
     keywords: ["born", "birth"],
     reply: "I was born on 21 April 1926 in Mayfair, London.",
     followups: [],
