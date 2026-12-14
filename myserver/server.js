@@ -100,12 +100,6 @@ const responses = [
     reply: "You can ask me when I was born, died, how long my reign was, my favourite breakfast etc.", /* change later */
     followups: ["When were you born?", "When were you crowned?", "How long was your reign?"],
   },
-  /**
- * Standard responses, checked in order. The first entry with a matching
- * keyword wins.
- * @type {ResponseEntry[]}
- */
-const responses = [
   {
     keywords: ["hello", "hi", "hey"],
     reply: "Hello. What would you like to ask me?",
@@ -401,7 +395,6 @@ const responses = [
     reply: "My eldest son succeeded me as King Charles III.",
     followups: [],
   },
-];
 ];
 
 /**
