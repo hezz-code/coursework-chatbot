@@ -1,18 +1,36 @@
-# Queen Elizabeth Chatbot
+Queen Elizabeth II Chatbot
 
-# React + Vite
+A React-based website featuring an interactive chatbot that answers questions about Queen Elizabeth II's life and reign. The website also includes a timeline of important events and information pages covering privacy, cookies and terms of use.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The chatbot uses an Express server to match user messages against predefined keywords and return relevant responses. It can also suggest follow-up questions and includes a guarded conversation state when a user sends an insult.
 
-Currently, two official plugins are available:
+Technologies Used
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+React and Vite – for the website frontend.
 
-## React Compiler
+React Router – for navigation between pages.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Node.js and Express – for the chatbot backend and API.
 
-## Expanding the ESLint configuration
+How to Run the Project
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+You will need Node.js and npm installed.
+
+Install the frontend dependencies from the project root:
+
+npm install
+
+Install the backend dependencies:
+
+cd myserver
+npm install
+
+Start the backend server:
+
+node server.js
+
+In a separate terminal, return to the project root and start the frontend:
+
+npm run dev
+
+Open the local URL provided by Vite in your browser.
